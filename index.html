@@ -900,14 +900,14 @@
 
     // 5. CONNECT GOOGLE SHEET RSVP
     // Paste your Google Apps Script Web App URL inside the quotes below:
-    const SCRIPT_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9F0MZFg_XbEHWp44OgByxKpx4kYv484pRWw6s6-Q5y-amF3N4xyT2u4wTTuUJLPrMOA/exec';
 
     document.getElementById('rsvpForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const status = document.getElementById('rsvp-status');
       const btn = document.getElementById('submitBtn');
 
-      if (SCRIPT_URL === 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE') {
+      if (SCRIPT_URL === 'https://script.google.com/macros/s/AKfycby9F0MZFg_XbEHWp44OgByxKpx4kYv484pRWw6s6-Q5y-amF3N4xyT2u4wTTuUJLPrMOA/exec') {
         status.textContent = 'Demo mode: Paste your Google Sheet Web App URL in the code to save replies!';
         return;
       }
