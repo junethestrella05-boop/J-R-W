@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ruby & Juneth — July 17, 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf7f2;
-      --card: #ffffff;
-      --ivory: #f3ede2;
-      --primary: #2c2623;
-      --accent: #c59b5f;
-      --accent-dark: #9c7a54;
-      --muted: #6e665f;
-      --border: #e5ddd0;
+      --bg: #F7F4EE;
+      --linen: #EAE3D5;
+      --card: #FCFBF8;
+      --olive-dark: #2B3026;
+      --olive-muted: #5E6357;
+      --sage: #6B755E;
+      --taupe: #C9BA9F;
+      --gold: #B8924A;
+      --gold-light: #DFC68E;
+      --border: #DDD4C3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +26,7 @@
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: var(--bg);
-      color: var(--primary);
+      color: var(--olive-dark);
       line-height: 1.6;
       overflow-x: hidden;
     }
@@ -33,112 +35,103 @@
       font-weight: 500;
     }
 
-    /* Warm Ivory Realistic Pocket Envelope Overlay */
+    /* =========================================
+       1. WARM CHAMPAGNE LINEN 3D ENVELOPE
+       ========================================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #fdfbf7 0%, #eae0cf 100%);
+      background: radial-gradient(circle at center, #F5EFE4 0%, #E2D9C8 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
       z-index: 9999;
+      padding: 1.5rem;
       transition: opacity 0.9s ease, visibility 0.9s ease;
     }
-    #envelope-overlay.hidden {
+    #envelope-overlay.fade-out {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+
     .envelope-wrapper {
       position: relative;
-      width: 100%;
-      max-width: 390px;
-      height: 260px;
+      width: 340px;
+      height: 230px;
       cursor: pointer;
+      margin-top: 90px;
     }
+
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: #ddd0ba;
+      background: #D8CEBC;
       border-radius: 6px;
-      box-shadow: 0 22px 50px rgba(44, 38, 35, 0.18);
+      box-shadow: 0 22px 48px rgba(43, 48, 38, 0.16);
       z-index: 1;
     }
-    .envelope-letter {
+
+    /* Full-Bleed Photo Card Inside Envelope */
+    .letter-card {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
-      bottom: 12px;
-      height: 248px;
-      background: #1c1917;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      height: 215px;
       border-radius: 4px;
-      padding: 0;
       overflow: hidden;
-      text-align: center;
+      z-index: 2;
+      box-shadow: 0 6px 20px rgba(43, 48, 38, 0.14);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      background: #2B3026;
+    }
+    .letter-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      display: block;
+    }
+    .letter-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28, 31, 24, 0.88) 0%, rgba(28, 31, 24, 0.3) 48%, rgba(28, 31, 24, 0.05) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
-      z-index: 2;
+      text-align: center;
+      padding: 1rem 0.9rem;
+      color: #FCFBF8;
     }
-    .envelope-wrapper.open .envelope-letter {
-      transform: translateY(-165px);
-    }
-    .envelope-photo-full {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      z-index: 1;
-    }
-    .envelope-card-caption {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 2.2rem 1rem 0.85rem;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 13, 12, 0) 0%,
-        rgba(15, 13, 12, 0.45) 45%,
-        rgba(15, 13, 12, 0.85) 100%
-      );
-      color: #ffffff;
-    }
-    .env-eyebrow {
-      font-size: 0.58rem;
-      letter-spacing: 0.24em;
+    .letter-tag {
+      font-size: 0.56rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #f3c65f;
+      color: var(--gold-light);
       margin-bottom: 0.15rem;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
-    .env-couple {
+    .letter-names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
-      font-weight: 500;
-      color: #ffffff;
+      font-size: 1.75rem;
       line-height: 1.05;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      color: #FFFFFF;
+      margin-bottom: 0.2rem;
     }
-    .env-guest {
+    .letter-guest {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.95);
-      margin-top: 0.15rem;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      color: #EAE3D5;
     }
+
+    /* Physical Envelope Pocket Folds (z-index: 3 keeps card tucked inside) */
     .pocket-left {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, #f3ece0 0%, #e8dcc8 100%);
+      background: #EAE3D5;
       clip-path: polygon(0 0, 52% 52%, 0 100%);
       border-radius: 6px 0 0 6px;
       z-index: 3;
@@ -147,7 +140,7 @@
     .pocket-right {
       position: absolute;
       inset: 0;
-      background: linear-gradient(270deg, #f3ece0 0%, #e8dcc8 100%);
+      background: #E4DCCB;
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
       border-radius: 0 6px 6px 0;
       z-index: 3;
@@ -156,64 +149,76 @@
     .pocket-bottom {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, #f7f2e8 0%, #ece2d0 100%);
-      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      background: #EFE9DD;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
       border-radius: 0 0 6px 6px;
-      z-index: 4;
+      z-index: 3;
+      filter: drop-shadow(0 -2px 4px rgba(43, 48, 38, 0.06));
       pointer-events: none;
-      filter: drop-shadow(0 -2px 3px rgba(44, 38, 35, 0.08));
     }
+
+    /* Top Flap */
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
-      height: 56%;
-      background: linear-gradient(180deg, #efe7d8 0%, #e2d5bf 100%);
+      width: 100%;
+      height: 132px;
+      background: #F4EFE6;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.55s ease, z-index 0s linear 0.25s;
-      z-index: 5;
-      filter: drop-shadow(0 3px 4px rgba(44, 38, 35, 0.12));
+      transition: transform 0.6s ease, z-index 0s linear 0.3s;
+      z-index: 4;
+      filter: drop-shadow(0 3px 6px rgba(43, 48, 38, 0.1));
     }
-    .envelope-wrapper.open .envelope-flap {
-      transform: scaleY(-1);
-      z-index: 1;
-    }
+
+    /* Antique Brushed Gold Wax Seal */
     .wax-seal {
       position: absolute;
-      top: 50%;
+      top: 96px;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 66px;
-      height: 66px;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #e0be84, #b58947);
-      color: #fff;
+      background: radial-gradient(circle at 32% 30%, #DFC68E, #B8924A 65%, #8F6D2E 100%);
+      box-shadow: 0 6px 16px rgba(43, 48, 38, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      box-shadow: 0 6px 16px rgba(156, 122, 84, 0.45), inset 0 0 0 3px rgba(255,255,255,0.28);
-      z-index: 6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      letter-spacing: 0.06em;
+      color: #2B3026;
+      z-index: 5;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
+
+    .tap-hint {
+      margin-top: 1.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--olive-muted);
+      animation: pulseText 2.2s infinite ease-in-out;
+    }
+
+    /* Open State */
     .envelope-wrapper.open .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.75);
+      transform: translateX(-50%) scale(0.75);
+      pointer-events: none;
     }
-    .tap-hint {
-      margin-top: 1.85rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-      animation: pulseHint 2s infinite;
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
     }
-    @keyframes pulseHint {
+    .envelope-wrapper.open .letter-card {
+      transform: translateY(-165px);
+    }
+
+    @keyframes pulseText {
       0%, 100% { opacity: 0.55; }
       50% { opacity: 1; }
     }
@@ -223,36 +228,38 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      border: 1px solid var(--accent);
+      background: rgba(43, 48, 38, 0.88);
+      color: #FCFBF8;
+      border: 1px solid var(--gold);
       border-radius: 50px;
-      padding: 0.55rem 1.05rem;
-      font-family: 'Montserrat', sans-serif;
+      padding: 0.6rem 1.05rem;
       font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       z-index: 1000;
       display: none;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      backdrop-filter: blur(6px);
     }
 
-    /* Full-Bleed Hero Section */
+    /* =========================================
+       2. FULL-BLEED BATANES HERO + GOLD RINGS
+       ========================================= */
     .hero-section {
       position: relative;
       width: 100%;
-      height: 100svh;
-      min-height: 600px;
-      background-color: #1c1917;
+      height: 100vh;
+      min-height: 640px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
       text-align: center;
-      padding: 2rem 1.25rem 3.25rem;
+      color: #FFFFFF;
+      background: #2B3026;
     }
+
     .hero-bg {
       position: absolute;
       inset: 0;
@@ -262,45 +269,33 @@
       object-position: 53.5% 42%;
       z-index: 1;
     }
-    @media (max-width: 768px) {
-      .hero-bg {
-        object-position: 53.5% 46%;
-      }
-      .gold-rings-wrapper {
-        top: 44%;
-        width: 88vw;
-        height: 88vw;
-      }
-      .hero-content {
-        margin-bottom: 0.75rem;
-      }
-    }
+
     .hero-vignette {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        180deg,
-        rgba(15, 13, 12, 0.12) 0%,
-        rgba(15, 13, 12, 0.05) 45%,
-        rgba(15, 13, 12, 0.65) 78%,
-        rgba(15, 13, 12, 0.85) 100%
+        to bottom,
+        rgba(28, 31, 24, 0.08) 0%,
+        rgba(28, 31, 24, 0.12) 48%,
+        rgba(28, 31, 24, 0.68) 78%,
+        rgba(28, 31, 24, 0.88) 100%
       );
       z-index: 2;
       pointer-events: none;
     }
 
-    /* Concentric Rotating Gold Rings */
-    .gold-rings-wrapper {
+    /* Rotating Concentric Gold Rings */
+    .rings-container {
       position: absolute;
-      top: 46%;
+      top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(88vw, 560px);
-      height: min(88vw, 560px);
+      width: min(88vw, 480px);
+      height: min(88vw, 480px);
       z-index: 3;
       pointer-events: none;
     }
-    .gold-rings-wrapper svg {
+    .rings-container svg {
       width: 100%;
       height: 100%;
       overflow: visible;
@@ -313,6 +308,7 @@
       transform-origin: 250px 250px;
       animation: spinCounter 75s linear infinite;
     }
+
     @keyframes spinClockwise {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -322,7 +318,7 @@
       to { transform: rotate(0deg); }
     }
 
-    /* Fireflies Canvas */
+    /* Drifting Golden Fireflies */
     #fireflies-canvas {
       position: absolute;
       inset: 0;
@@ -335,28 +331,27 @@
     /* Hero Centerpiece Content */
     .hero-content {
       position: relative;
-      z-index: 6;
-      color: #ffffff;
-      max-width: 640px;
+      z-index: 5;
+      padding: 0 1.25rem 3.4rem;
+      max-width: 620px;
       width: 100%;
-      margin-bottom: 1.5rem;
     }
-    .hero-eyebrow {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.1rem, 3vw, 1.35rem);
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 0.35rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    .hero-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.45rem;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
     }
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.85rem, 9vw, 5rem);
+      font-size: clamp(2.8rem, 8vw, 4.4rem);
       font-weight: 500;
       line-height: 1.05;
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
-      text-shadow: 0 3px 16px rgba(0,0,0,0.55);
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
     }
     .hero-date-lockup {
       display: inline-flex;
@@ -365,630 +360,23 @@
       gap: 0.9rem;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.35rem;
-      margin-bottom: 1.6rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+      letter-spacing: 0.14em;
+      color: #F7F4EE;
+      margin-bottom: 1.4rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
     }
-    .hero-date-day {
-      font-size: 2rem;
-      color: #f3c65f;
-      font-weight: 600;
-      line-height: 1;
-    }
-    .hero-date-divider {
+    .date-divider {
       width: 1px;
-      height: 24px;
-      background: rgba(243, 198, 95, 0.75);
+      height: 18px;
+      background: var(--gold-light);
+      opacity: 0.85;
     }
     .hero-actions {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+      gap: 0.7rem;
     }
     .btn-rsvp-pill {
-      background: #f3c65f;
-      color: #1c1917;
-      text-decoration: none;
-      padding: 0.7rem 2.2rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .btn-rsvp-pill:hover {
-      background: #f7d37e;
-      transform: translateY(-2px);
-    }
-    .link-save-date {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid rgba(255,255,255,0.5);
-      padding-bottom: 2px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    }
-
-    /* Warm Ivory Guest Welcome Strip */
-    .guest-welcome-strip {
-      background: var(--ivory);
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      padding: 2.2rem 1.25rem;
-    }
-    .guest-welcome-strip h2 {
-      font-size: 1.95rem;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-    }
-    .guest-welcome-strip p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Content Sections */
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-    section {
-      padding: 3.5rem 0;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-    section:last-of-type {
-      border-bottom: none;
-    }
-    section h2 {
-      font-size: 2.3rem;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-    .subtext {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 2rem;
-    }
-
-    /* Countdown */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .time-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 1.2rem 0.4rem;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(44,38,35,0.03);
-    }
-    .time-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      font-weight: 600;
-      display: block;
-      color: var(--accent-dark);
-      line-height: 1.1;
-    }
-    .time-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-top: 0.3rem;
-      display: block;
-    }
-
-    /* Save the Date Mini Calendar */
-    .calendar-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.75rem 1.25rem;
-      max-width: 400px;
-      margin: 0 auto;
-      box-shadow: 0 6px 20px rgba(44,38,35,0.04);
-    }
-    .cal-header {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      color: var(--primary);
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.4rem;
-      font-size: 0.82rem;
-    }
-    .cal-day-name {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 0.72rem;
-      padding-bottom: 0.4rem;
-    }
-    .cal-date {
-      padding: 0.45rem 0;
-      border-radius: 50%;
-    }
-    .cal-date.highlight {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 4px 10px rgba(197, 155, 95, 0.45);
-    }
-
-    /* Venue Card */
-    .venue-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 2.25rem 1.5rem;
-      border-radius: 8px;
-      max-width: 520px;
-      margin: 0 auto;
-      box-shadow: 0 6px 20px rgba(44,38,35,0.04);
-    }
-    .btn-outline {
       display: inline-block;
-      margin-top: 1.25rem;
-      padding: 0.75rem 1.75rem;
-      border: 1px solid var(--accent-dark);
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border-radius: 4px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .btn-outline:hover {
-      background: var(--accent-dark);
-      color: #fff;
-    }
-
-    /* Optional Prenup Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-    .gallery-item {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    /* RSVP Form */
-    .rsvp-form {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      border-radius: 8px;
-      text-align: left;
-      max-width: 520px;
-      margin: 0 auto;
-      box-shadow: 0 6px 20px rgba(44,38,35,0.04);
-    }
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-    label {
-      display: block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.45rem;
-      color: var(--muted);
-    }
-    input, textarea {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.92rem;
-      background: var(--bg);
-      color: var(--primary);
-    }
-    .radio-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .radio-option {
-      flex: 1;
-      min-width: 180px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      padding: 0.75rem;
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      text-transform: none;
-      letter-spacing: normal;
-      color: var(--primary);
-    }
-    .radio-option input { width: auto; }
-    .btn-submit {
-      width: 100%;
-      background: var(--accent-dark);
-      color: #fff;
-      border: none;
-      padding: 0.95rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 4px;
-      margin-top: 0.5rem;
-    }
-    #rsvp-status {
-      margin-top: 1rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--accent-dark);
-      font-weight: 500;
-    }
-
-    /* Warm Ivory Footer */
-    footer {
-      background: var(--ivory);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 3rem 1.25rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .hashtag {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      color: var(--primary);
-      margin-bottom: 0.35rem;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Background Audio -->
-  <audio id="bg-music" loop>
-    <source src="song.mp3" type="audio/mpeg">
-  </audio>
-  <button id="music-btn" onclick="toggleMusic()">❚❚ Pause Music</button>
-
-  <!-- Warm Ivory Realistic Pocket Envelope -->
-  <div id="envelope-overlay">
-    <div class="envelope-wrapper" id="envelope" onclick="openInvitation()">
-      <div class="envelope-back"></div>
-      <div class="envelope-letter">
-        <img src="envelope.jpg" alt="Ruby & Juneth" class="envelope-photo-full" onerror="this.onerror=null; this.src='Main.jpeg';">
-        <div class="envelope-card-caption">
-          <p class="env-eyebrow">Wedding Invitation</p>
-          <h3 class="env-couple">Ruby &amp; Juneth</h3>
-          <p id="envelope-guest-text" class="env-guest">Especially for You</p>
-        </div>
-      </div>
-      <div class="pocket-left"></div>
-      <div class="pocket-right"></div>
-      <div class="pocket-bottom"></div>
-      <div class="envelope-flap"></div>
-      <div class="wax-seal">R&amp;J</div>
-    </div>
-    <p class="tap-hint">Tap the seal to open</p>
-  </div>
-
-  <!-- Full-Bleed Hero Section -->
-  <header class="hero-section">
-    <img id="hero-photo" src="Main.jpeg" alt="Ruby & Juneth" class="hero-bg" />
-    <div class="hero-vignette"></div>
-
-    <!-- Rotating Concentric Gold Rings -->
-    <div class="gold-rings-wrapper">
-      <svg viewBox="0 0 500 500">
-        <g class="ring-outer">
-          <circle cx="250" cy="250" r="235" fill="none" stroke="rgba(243, 198, 95, 0.55)" stroke-width="1.2" />
-          <circle cx="250" cy="15" r="3.5" fill="#f3c65f" />
-          <circle cx="485" cy="250" r="3" fill="#f3c65f" />
-          <circle cx="250" cy="485" r="3.5" fill="#f3c65f" />
-          <circle cx="15" cy="250" r="3" fill="#f3c65f" />
-        </g>
-        <g class="ring-inner">
-          <circle cx="250" cy="250" r="212" fill="none" stroke="rgba(243, 198, 95, 0.35)" stroke-width="1" stroke-dasharray="4 6" />
-          <circle cx="400" cy="100" r="2.8" fill="#f3c65f" />
-          <circle cx="100" cy="400" r="2.8" fill="#f3c65f" />
-        </g>
-      </svg>
-    </div>
-
-    <!-- Drifting Golden Fireflies -->
-    <canvas id="fireflies-canvas"></canvas>
-
-    <!-- Hero Title & Buttons -->
-    <div class="hero-content">
-      <p class="hero-eyebrow">We are getting married</p>
-      <h1 class="hero-title">Ruby &amp; Juneth</h1>
-      <div class="hero-date-lockup">
-        <span>July</span>
-        <span class="hero-date-divider"></span>
-        <span class="hero-date-day">17</span>
-        <span class="hero-date-divider"></span>
-        <span>2027</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#rsvp" class="btn-rsvp-pill">RSVP</a>
-        <a href="#save-the-date" class="link-save-date">Save the date</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Personalized Guest Welcome Strip -->
-  <div class="guest-welcome-strip">
-    <h2 class="serif" id="guest-greeting">Dear Honored Guest,</h2>
-    <p id="seat-allocation">We have reserved seat(s) in your honor.</p>
-  </div>
-
-  <main class="container">
-    <!-- Countdown -->
-    <section>
-      <h2>Until we say “I do”</h2>
-      <p class="subtext">Counting down the moments to our forever</p>
-      <div class="countdown-grid">
-        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
-        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
-        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Minutes</span></div>
-        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Seconds</span></div>
-      </div>
-    </section>
-
-    <!-- Save the Date Calendar -->
-    <section id="save-the-date">
-      <h2>Save the Date</h2>
-      <p class="subtext">Saturday, July 17, 2027</p>
-      <div class="calendar-card">
-        <div class="cal-header">July 2027</div>
-        <div class="cal-grid">
-          <div class="cal-day-name">Sun</div>
-          <div class="cal-day-name">Mon</div>
-          <div class="cal-day-name">Tue</div>
-          <div class="cal-day-name">Wed</div>
-          <div class="cal-day-name">Thu</div>
-          <div class="cal-day-name">Fri</div>
-          <div class="cal-day-name">Sat</div>
-
-          <div></div><div></div><div></div><div></div>
-          <div class="cal-date">1</div><div class="cal-date">2</div><div class="cal-date">3</div>
-          <div class="cal-date">4</div><div class="cal-date">5</div><div class="cal-date">6</div><div class="cal-date">7</div><div class="cal-date">8</div><div class="cal-date">9</div><div class="cal-date">10</div>
-          <div class="cal-date">11</div><div class="cal-date">12</div><div class="cal-date">13</div><div class="cal-date">14</div><div class="cal-date">15</div><div class="cal-date">16</div><div class="cal-date highlight">17</div>
-          <div class="cal-date">18</div><div class="cal-date">19</div><div class="cal-date">20</div><div class="cal-date">21</div><div class="cal-date">22</div><div class="cal-date">23</div><div class="cal-date">24</div>
-          <div class="cal-date">25</div><div class="cal-date">26</div><div class="cal-date">27</div><div class="cal-date">28</div><div class="cal-date">29</div><div class="cal-date">30</div><div class="cal-date">31</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Venue -->
-    <section>
-      <h2>Where we will gather</h2>
-      <p class="subtext">Ceremony &amp; Reception</p>
-      <div class="venue-card">
-        <h3 style="font-size: 1.9rem; margin-bottom: 0.35rem;">The Grounds SJDM</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">San Jose del Monte, Bulacan</p>
-        <a href="https://maps.google.com/?q=The+Grounds+Events+Place+San+Jose+del+Monte+Bulacan" target="_blank" class="btn-outline">Open in Google Maps</a>
-      </div>
-    </section>
-
-    <!-- Optional Photo Gallery -->
-    <section id="gallery-section" style="display:none;">
-      <h2>Our Moments</h2>
-      <p class="subtext">A glimpse into our journey</p>
-      <div class="gallery-grid" id="gallery-grid">
-        <img src="gallery1.jpg" alt="Prenup 1" class="gallery-item" onload="document.getElementById('gallery-section').style.display='block'" onerror="this.remove()">
-        <img src="gallery2.jpg" alt="Prenup 2" class="gallery-item" onload="document.getElementById('gallery-section').style.display='block'" onerror="this.remove()">
-        <img src="gallery3.jpg" alt="Prenup 3" class="gallery-item" onload="document.getElementById('gallery-section').style.display='block'" onerror="this.remove()">
-        <img src="gallery4.jpg" alt="Prenup 4" class="gallery-item" onload="document.getElementById('gallery-section').style.display='block'" onerror="this.remove()">
-      </div>
-    </section>
-
-    <!-- RSVP Form -->
-    <section id="rsvp">
-      <h2>Will you celebrate with us?</h2>
-      <p class="subtext">Kindly reply by <strong>April 7, 2027</strong></p>
-
-      <form class="rsvp-form" id="rsvpForm">
-        <div class="form-group">
-          <label>Will you be there?</label>
-          <div class="radio-row">
-            <label class="radio-option">
-              <input type="radio" name="attendance" value="Accepts with pleasure" required checked>
-              Accepts with pleasure
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="attendance" value="Declines with regret">
-              Declines with regret
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="guestName">Your Full Name *</label>
-          <input type="text" id="guestName" name="name" required placeholder="Enter your full name">
-        </div>
-
-        <div class="form-group">
-          <label for="guestSeats">How many are coming? (Please count yourself too)</label>
-          <input type="number" id="guestSeats" name="guests" min="1" max="10" value="1" required>
-        </div>
-
-        <div class="form-group">
-          <label for="guestContact">Phone or Email (Optional)</label>
-          <input type="text" id="guestContact" name="contact" placeholder="09XX XXX XXXX or email">
-        </div>
-
-        <div class="form-group">
-          <label for="guestMessage">A message for Ruby &amp; Juneth (Optional)</label>
-          <textarea id="guestMessage" name="message" rows="3" placeholder="Write your wishes here..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">Send My Reply</button>
-        <p id="rsvp-status"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <p class="hashtag">#rubyjuneth</p>
-    <p>Ruby &amp; Juneth • July 17, 2027</p>
-  </footer>
-
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const guestParam = params.get('guest');
-    const seatsParam = params.get('seats');
-
-    if (guestParam) {
-      document.getElementById('envelope-guest-text').textContent = `Especially for ${guestParam}`;
-      document.getElementById('guest-greeting').textContent = `Dear ${guestParam},`;
-      document.getElementById('guestName').value = guestParam;
-    }
-    if (seatsParam) {
-      const seatWord = parseInt(seatsParam, 10) === 1 ? 'seat' : 'seats';
-      document.getElementById('seat-allocation').textContent = `We have reserved ${seatsParam} ${seatWord} in your honor.`;
-      document.getElementById('guestSeats').value = seatsParam;
-    }
-
-    const audio = document.getElementById('bg-music');
-    const musicBtn = document.getElementById('music-btn');
-    let isPlaying = false;
-    let envelopeOpened = false;
-
-    function openInvitation() {
-      if (envelopeOpened) return;
-      envelopeOpened = true;
-
-      const env = document.getElementById('envelope');
-      const overlay = document.getElementById('envelope-overlay');
-      env.classList.add('open');
-
-      audio.play().then(() => {
-        isPlaying = true;
-        musicBtn.textContent = '❚❚ Pause Music';
-        musicBtn.style.display = 'block';
-      }).catch(() => {
-        musicBtn.textContent = '▶ Play Music';
-        musicBtn.style.display = 'block';
-      });
-
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 1750);
-    }
-
-    function toggleMusic() {
-      if (isPlaying) {
-        audio.pause();
-        musicBtn.textContent = '▶ Play Music';
-      } else {
-        audio.play();
-        musicBtn.textContent = '❚❚ Pause Music';
-      }
-      isPlaying = !isPlaying;
-    }
-
-    const canvas = document.getElementById('fireflies-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    for (let i = 0; i < 38; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.2 + 0.8,
-        speedY: Math.random() * 0.45 + 0.15,
-        speedX: (Math.random() - 0.5) * 0.3,
-        alpha: Math.random(),
-        alphaDir: Math.random() > 0.5 ? 0.012 : -0.012
-      });
-    }
-
-    function animateFireflies() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const p of particles) {
-        p.y -= p.speedY;
-        p.x += p.speedX;
-        p.alpha += p.alphaDir;
-        if (p.alpha >= 1 || p.alpha <= 0.15) p.alphaDir *= -1;
-        if (p.y < -10) {
-          p.y = canvas.height + 10;
-          p.x = Math.random() * canvas.width;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 206, 110, ${p.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = '#f3c65f';
-        ctx.fill();
-      }
-      requestAnimationFrame(animateFireflies);
-    }
-    animateFireflies();
-
-    const weddingDate = new Date("July 17, 2027 15:00:00").getTime();
-    setInterval(() => {
-      const now = new Date().getTime();
-      const diff = weddingDate - now;
-      if (diff > 0) {
-        document.getElementById("days").innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-        document.getElementById("hours").innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-        document.getElementById("minutes").innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-        document.getElementById("seconds").innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
-      }
-    }, 1000);
-
-    const SCRIPT_URL = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE';
-
-    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const status = document.getElementById('rsvp-status');
-      const btn = document.getElementById('submitBtn');
-
-      if (SCRIPT_URL === 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE') {
-        status.textContent = 'Demo mode: Paste your Google Sheet Web App URL in the code to save replies!';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-
-      fetch(SCRIPT_URL, { method: 'POST', body: new FormData(this) })
-        .then(() => {
-          status.textContent = 'Thank you! Your RSVP has been recorded.';
-          btn.textContent = 'Reply Sent ✓';
-        })
-        .catch(() => {
-          status.textContent = 'Something went wrong. Please try again.';
-          btn.disabled = false;
-          btn.textContent = 'Send My Reply';
-        });
-    });
-  </script>
-</body>
-</html>
+      background: linear-gradient(135deg, #CFAF6E 0%, #B8924A 100%);
