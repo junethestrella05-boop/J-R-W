@@ -71,11 +71,11 @@
       left: 7%;
       right: 7%;
       bottom: 10px;
-      height: 215px;
+      height: 230px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 1.25rem 1rem 2.5rem;
+      padding: 0.65rem 0.65rem 2.5rem;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -86,7 +86,16 @@
       z-index: 2;
     }
     .envelope-wrapper.open .envelope-letter {
-      transform: translateY(-95px);
+      transform: translateY(-135px);
+    }
+    .envelope-photo {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 3px;
+      margin-bottom: 0.45rem;
+      border: 1px solid var(--border);
     }
     .pocket-left {
       position: absolute;
@@ -215,16 +224,6 @@
       object-position: 50% 42%;
       z-index: 1;
     }
-    .gold-rings-wrapper {
-      position: absolute;
-      top: 46%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(88vw, 560px);
-      height: min(88vw, 560px);
-      z-index: 3;
-      pointer-events: none;
-    }
     @media (max-width: 768px) {
       .hero-bg {
         object-position: 60% 58%;
@@ -253,6 +252,16 @@
     }
 
     /* Concentric Rotating Gold Rings */
+    .gold-rings-wrapper {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(88vw, 560px);
+      height: min(88vw, 560px);
+      z-index: 3;
+      pointer-events: none;
+    }
     .gold-rings-wrapper svg {
       width: 100%;
       height: 100%;
@@ -627,9 +636,10 @@
     <div class="envelope-wrapper" id="envelope" onclick="openInvitation()">
       <div class="envelope-back"></div>
       <div class="envelope-letter">
-        <p style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-dark); margin-bottom:0.25rem;">Wedding Invitation</p>
-        <h3 class="serif" style="font-size:1.7rem; color:var(--primary); line-height:1.1;">Ruby &amp; Juneth</h3>
-        <p id="envelope-guest-text" style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">Especially for You</p>
+        <img src="envelope.jpg" alt="Ruby & Juneth" class="envelope-photo" onerror="this.src='Main.jpeg'">
+        <p style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-dark); margin-bottom:0.15rem;">Wedding Invitation</p>
+        <h3 class="serif" style="font-size:1.45rem; color:var(--primary); line-height:1.05;">Ruby &amp; Juneth</h3>
+        <p id="envelope-guest-text" style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">Especially for You</p>
       </div>
       <div class="pocket-left"></div>
       <div class="pocket-right"></div>
@@ -642,7 +652,10 @@
 
   <!-- Full-Bleed Hero Section -->
   <header class="hero-section">
-    <img id="hero-photo" src="Main.jpeg" alt="Ruby & Juneth" class="hero-bg" />
+    <picture>
+      <source media="(max-width: 768px)" srcset="Main-mobile.jpeg" />
+      <img id="hero-photo" src="Main.jpeg" alt="Ruby & Juneth" class="hero-bg" onerror="this.src='Main.jpeg'" />
+    </picture>
     <div class="hero-vignette"></div>
 
     <!-- Rotating Concentric Gold Rings -->
@@ -842,7 +855,7 @@
 
       setTimeout(() => {
         overlay.classList.add('hidden');
-      }, 1450);
+      }, 1550);
     }
 
     function toggleMusic() {
